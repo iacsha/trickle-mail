@@ -1,0 +1,25 @@
+# Example: run the tracker behind a reverse proxy that terminates TLS.
+#   TRACK_SECRET=... TRACK_PULL_TOKEN=... docker compose -f docker/compose.yml up -d --build
+services:
+  tracker:
+    build:
+      context: ..
+      dockerfile: docker/tracker.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8084:8084"   # loopback only; your proxy forwards to it
+    environment:
+      # Only these two. The tracker faces the internet and needs nothing else.
+      TRACK_SECRET: ${TRACK_SECRET:?set TRACK_SECRET}
+      TRACK_PULL_TOKEN: ${TRACK_PULL_TOKEN:?set TRACK_PULL_TOKEN}
+    volumes:
+      - tracker_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+
+volumes:
+  tracker_data:

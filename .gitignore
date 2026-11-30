@@ -1,0 +1,9 @@
+node_modules/
+trickle.env
+*.db
+*.db-shm
+*.db-wal
+*.lock
+!bun.lock
+*.html
+.DS_Store

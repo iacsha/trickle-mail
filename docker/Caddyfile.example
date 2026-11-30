@@ -1,0 +1,4 @@
+# Any TLS reverse proxy works. With Caddy it is three lines:
+links.example.com {
+    reverse_proxy 127.0.0.1:8084
+}
